@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday!</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to top right, #ffccff, #ccffff);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 50px;
+      font-size: 3em;
+      color: #ff1493;
+    }
+
+    #celebrateBtn {
+      padding: 15px 30px;
+      font-size: 1.2em;
+      background-color: #ff69b4;
+      border: none;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 30px;
+    }
+
+    #cake {
+      display: none;
+      width: 250px;
+      margin-top: 30px;
+    }
+
+    .balloon {
+      width: 50px;
+      height: 70px;
+      background: pink;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      position: absolute;
+      bottom: -100px;
+      animation: float 8s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Randomize balloons */
+    .balloon:nth-child(odd) {
+      background: #ff69b4;
+      animation-duration: 5s;
+    }
+
+    .balloon:nth-child(even) {
+      background: #87cefa;
+      animation-duration: 7s;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎉 Happy Birthday! 🎉</h1>
+  <h2> Happy Birthay To You! I Hope Your Day Is Fiiled With As Much Joy As You Bring To Other, And May All Your Dreams Come true<h2>  
+  <button id="celebrateBtn">Click to Celebrate 🎁</button>
+
+  <img id="cake" src="cake.jpg" alt="Birthday Cake" width="300" style="display:block; margin-left:auto;margin-right:auto;">
+
+  <audio id="music" src="birthday.mp3"></audio>
+
+  <!-- Balloons Container -->
+  <div id="balloons"></div>
+
+  <script>
+    const btn = document.getElementById('celebrateBtn');
+    const cake = document.getElementById('cake');
+    const music = document.getElementById('music');
+    const balloonsContainer = document.getElementById('balloons');
+
+    btn.addEventListener('click', () => {
+      // Show cake
+      cake.style.display = 'block';
+
+      // Play music
+      music.play();
+
+      // Create balloons
+      for (let i = 0; i < 30; i++) {
+        const balloon = document.createElement('div');
+        balloon.classList.add('balloon');
+        balloon.style.left = Math.random() * 100 + 'vw';
+        balloon.style.animationDelay = Math.random() * 5 + 's';
+        balloon.style.backgroundColor = getRandomColor();
+        balloonsContainer.appendChild(balloon);
+      }
+
+      btn.style.display = 'none'; // Hide button
+    });
+
+    function getRandomColor() {
+      const colors = ['#ff69b4', '#87cefa', '#ffd700', '#ff4500', '#98fb98'];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+  </script>
+
+</body>
+</html>
